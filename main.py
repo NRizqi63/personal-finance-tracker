@@ -120,5 +120,42 @@ def edit_transaction(transaction):
 
         print("\nTransaksi berhasil diperbarui!")
 
+def delete_transaction(transaction):
+    if not transaction:
+        print("Belum ada transaksi.")
+        return
+
+    print("=" * 15, "Riwayat Transaksi", "=" * 15)
+
+    for t in transaction:
+        print(f"ID: {t['id']} | {t['nama']} | Rp{t['amount']}")
+
+    try:
+        transaction_id = int(input("Masukkan ID transaksi yang ingin dihapus: "))
+
+        selected_transaction = None
+
+        for t in transaction:
+            if t["id"] == transaction_id:
+                selected_transaction = t
+                break
+
+        if selected_transaction is None:
+            print("Transaksi tidak ditemukan!")
+            return
+
+        print(f"\nTransaksi: {selected_transaction['nama']}")
+        confirmation = input("Yakin ingin menghapus? y/n: ").lower()
+
+        if confirmation == "y":
+            transaction.remove(selected_transaction)
+            print("Transaksi berhasil dihapus!")
+
+        else:
+            print("Penghapusan dibatalkan.")
+
+    except ValueError:
+        print("ID harus berupa angka!")
+
     except ValueError:
         print("Input harus sesuai format!")
