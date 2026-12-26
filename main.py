@@ -52,3 +52,19 @@ def show_balance():
     print(f"Total Pemasukan: Rp{income:,}")
     print(f"Total Pengeluaran: Rp{expense:,}")
     print(f"Saldo: {income - expense}")
+
+def show_transaction():
+
+    if not transaction:
+        print("Belum ada transaksi.")
+        return
+
+    print("=" * 15, "Riwayat Transaksi", "=" * 15)
+
+    for t in transaction:
+        print(f"\nID: {t['id']}")
+        print(f"Nama: {t['nama']}")
+        print(f"Jenis: {t['type']}")
+        print(f"Kategori: {t['category']}")
+        print(f"Nominal: Rp{t['amount']:,}")
+        print(f"Pembayaran: {t['payment']}")
