@@ -228,3 +228,58 @@ def filter_transaction(transaction):
         print(f"Nominal     : Rp{t['amount']:,}")
         print(f"Pembayaran  : {t['payment']}")
         print("-----------------------------")
+
+def set_budget(budgets):
+    print("=" * 15, "Atur Budget", "=" * 15)
+
+    category = input("Masukkan kategori budget: ").strip().title()
+
+    if not category:
+        print("Kategori tidak boleh kosong!")
+        return  
+
+    try:
+        amount = int(input("Masukkan batas budget: Rp"))
+
+        if amount <= 0:
+            print("Budget harus lebih dari 0!")
+            return
+
+        budgets[category] = amount
+
+        print(f"Budget Kategori {category} berhasil disimpan!")
+        print(f"Batas budget: Rp{amount:,}")
+
+    except ValueError:
+        print("Nominal harus berupa angka!")
+
+def show_budget(budgets, transaction):
+    print("=" * 15, "Budget Management", "=" * 15)
+
+    if not budgets:
+        print("Belum ada budget yang dibuat!")
+        return
+
+    for category, budget in budgets.items():
+
+        spent = sum(
+            t["amount"]
+            for t in transaction
+            if t["type"] == "expense"
+            and t["category"].lower() == category.lower()
+        )
+
+        remaining = budget - spent
+
+        print(f"\nKategori     : {category}")
+        print(f"Batas Budget : Rp{budget:,}")
+        print(f"Terpakai     : Rp{spent:,}")
+        print(f"Sisa Budget  : Rp{remaining:,}")
+
+        if spent > budget:
+            print("Status : Budget terlampaui!")
+        elif spent ==  budget:
+            print("Status : Budget habis!")
+        else:
+            print("Status : Budget aman!")
+        print("-----------------------------")
