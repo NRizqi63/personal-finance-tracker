@@ -120,6 +120,9 @@ def edit_transaction(transaction):
 
         print("\nTransaksi berhasil diperbarui!")
 
+    except ValueError:
+        print("Input harus sesuai format!")
+
 def delete_transaction(transaction):
     if not transaction:
         print("Belum ada transaksi.")
@@ -176,3 +179,52 @@ def show_transaction(transaction):
         print(f"Pembayaran: {t['payment']}")
 
         print("-" * 30)
+        
+def filter_transaction(transaction):
+
+    print("=" * 15, "Filter Transaksi", "=" * 15)
+    print("1. Filter Jenis")
+    print("2. Filter Kategori")
+
+    choice = input("Pilih Filter: ")
+
+    filtered_transaction = []
+
+
+    if choice == "1":
+        transaction_type = input("Masukkan jenis (income/expense): ").lower().strip()
+
+        if transaction_type not in["income", "expense"]:
+            print("Jenis Transaksi tidak valid!")
+            return
+
+        for t in transaction:
+            if t["type"] == transaction_type:
+                filtered_transaction.append(t)
+
+
+    elif choice == "2":
+        category = input("Masukkan kategori: ").strip()
+
+        for t in transaction:
+            if t["category"] == category.lower():
+                filtered_transaction.append(t)
+
+    else:
+        print("Pilihan tidak valid!")
+        return
+
+    if not filtered_transaction:
+        print("\nTransaksi tidak ditemukan!")
+        return
+
+    print("=" * 15, "Hasil Filter", "=" * 15)
+
+    for t in filtered_transaction:
+        print(f"\nID          : {t['id']}")
+        print(f"Nama        : {t['nama']}")
+        print(f"Jenis       : {t['type']}")
+        print(f"Kategori    : {t['category']}")
+        print(f"Nominal     : Rp{t['amount']:,}")
+        print(f"Pembayaran  : {t['payment']}")
+        print("-----------------------------")
