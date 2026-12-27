@@ -283,3 +283,41 @@ def show_budget(budgets, transaction):
         else:
             print("Status : Budget aman!")
         print("-----------------------------")
+
+while True:
+    print("\nPersonal Tracker")
+    print("1. Catat Pemasukan")
+    print("2. Catat Pengeluaran")
+    print("3. Lihat Saldo")
+    print("4. Edit transaksi")
+    print("5. Hapus transaksi")
+    print("6. Riwayat transaksi")
+    print("7. Filter Transaksi")
+    print("8. Set Budget")
+    print("9. Lihat Budget")
+    print("10. Keluar")
+
+    choice = int(input("Pilih: "))
+
+    if choice == 1:
+        add_income()
+    elif choice == 2:
+        add_expense()
+    elif choice == 3:
+        show_balance()
+    elif choice == 4:
+        edit_transaction(transaction)
+    elif choice == 5:
+        delete_transaction(transaction)
+    elif choice == 6:
+        show_transaction(transaction)
+    elif choice == 7:
+        filter_transaction(transaction)
+    elif choice == 8:
+        set_budget(budgets)
+    elif choice == 9:
+        show_budget(budgets, transaction)
+    elif choice == 10:
+        break
+    else:
+        print("Pilihan Tidak Ada!")
